@@ -1,17 +1,17 @@
-# Apify B2B Intelligence, E-Commerce & Monitoring MCP Server Suite
+# Apify B2B Intelligence, KYB, E-Commerce & Monitoring MCP Server Suite
 
-A curated suite of **10 ultra-fast (<2s), HTTP-first Model Context Protocol (MCP) tools** hosted on Apify (`LIMITED_PERMISSIONS`, Pay-Per-Event, compatible with **Claude Desktop, Cursor, Windsurf, ChatGPT, n8n AI Agents**, and autonomous `x402` / Skyfire payments).
+A curated suite of **15 ultra-fast (<2s), HTTP-first Model Context Protocol (MCP) tools** hosted on Apify (`LIMITED_PERMISSIONS`, Pay-Per-Event, compatible with **Claude Desktop, Cursor, Windsurf, ChatGPT, n8n AI Agents**, and autonomous `x402` / Skyfire payments).
 
-All 10 tools run on pure async HTTP/2 (256 MB RAM, zero headless browsers) with compact JSON output designed to fit cleanly inside LLM context windows — and **$0 charged for unreachable, invalid, or empty targets**.
+All 15 tools run on pure async HTTP/2 (256 MB RAM, zero headless browsers) with compact JSON output designed to fit cleanly inside LLM context windows — and **$0 charged for unreachable, invalid, or empty targets**.
 
 ---
 
 ## One-Line MCP Server Connection
 
-Add all 10 tools to your MCP client via Apify's hosted MCP Server:
+Add all 15 tools to your MCP client via Apify's hosted MCP Server:
 
 ```
-https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/ai-search-geo-readiness-auditor,stdelprato/domain-deliverability-security-auditor,stdelprato/shopify-store-apps-theme-analyzer,stdelprato/ats-hiring-intent-jobs-scraper,stdelprato/ecommerce-price-delta-monitor,stdelprato/vtex-tiendanube-product-scraper,stdelprato/rss-changelog-delta-monitor,stdelprato/saas-status-outage-monitor,stdelprato/app-review-pain-point-miner
+https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/ai-search-geo-readiness-auditor,stdelprato/domain-deliverability-security-auditor,stdelprato/shopify-store-apps-theme-analyzer,stdelprato/ats-hiring-intent-jobs-scraper,stdelprato/ecommerce-price-delta-monitor,stdelprato/vtex-tiendanube-product-scraper,stdelprato/rss-changelog-delta-monitor,stdelprato/saas-status-outage-monitor,stdelprato/app-review-pain-point-miner,stdelprato/latam-fx-parallel-rates-api,stdelprato/oss-package-cve-risk-auditor,stdelprato/wordpress-plugin-opportunity-miner,stdelprato/universal-ecommerce-product-jsonld-extractor,stdelprato/global-company-kyb-lei-sec-enricher
 ```
 
 ### Claude Desktop / Cursor (`mcp.json`)
@@ -20,7 +20,7 @@ https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/
 {
   "mcpServers": {
     "stdelprato-b2b-intel": {
-      "url": "https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/ai-search-geo-readiness-auditor,stdelprato/domain-deliverability-security-auditor,stdelprato/shopify-store-apps-theme-analyzer,stdelprato/ats-hiring-intent-jobs-scraper,stdelprato/ecommerce-price-delta-monitor,stdelprato/vtex-tiendanube-product-scraper,stdelprato/rss-changelog-delta-monitor,stdelprato/saas-status-outage-monitor,stdelprato/app-review-pain-point-miner",
+      "url": "https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/ai-search-geo-readiness-auditor,stdelprato/domain-deliverability-security-auditor,stdelprato/shopify-store-apps-theme-analyzer,stdelprato/ats-hiring-intent-jobs-scraper,stdelprato/ecommerce-price-delta-monitor,stdelprato/vtex-tiendanube-product-scraper,stdelprato/rss-changelog-delta-monitor,stdelprato/saas-status-outage-monitor,stdelprato/app-review-pain-point-miner,stdelprato/latam-fx-parallel-rates-api,stdelprato/oss-package-cve-risk-auditor,stdelprato/wordpress-plugin-opportunity-miner,stdelprato/universal-ecommerce-product-jsonld-extractor,stdelprato/global-company-kyb-lei-sec-enricher",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
       }
@@ -31,7 +31,7 @@ https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/
 
 ---
 
-## Included MCP Tools (10)
+## Included MCP Tools (15)
 
 | # | Tool | What It Does | Typical Latency |
 |---|---|---|---|
@@ -45,6 +45,16 @@ https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/
 | 8 | [RSS, Atom & Product Changelog Delta Monitor](https://apify.com/stdelprato/rss-changelog-delta-monitor) | Stateful keyword-filtered feed monitor emitting only brand-new entries | ~1.0s |
 | 9 | [SaaS Status Page & Outage Monitor](https://apify.com/stdelprato/saas-status-outage-monitor) | Checks Statuspage.io & Instatus operational status, degraded components, and active incidents | ~0.3s |
 | 10 | [App Store & Shopify App Review Pain-Point Miner](https://apify.com/stdelprato/app-review-pain-point-miner) | Extracts 1–3★ reviews from Apple App Store (multi-country) & Shopify App Store with automatic pain-point tags | ~1.4s |
+| 11 | [LATAM FX & Parallel Dollar Rates API](https://apify.com/stdelprato/latam-fx-parallel-rates-api) | Live Argentina Blue/MEP/CCL/Oficial + 10 LATAM USD exchange rates with official spread calculation | ~1.3s |
+| 12 | [OSS Package CVE & Supply-Chain Risk Auditor](https://apify.com/stdelprato/oss-package-cve-risk-auditor) | Audits PyPI & npm packages against OSV.dev CVEs, release freshness, and deprecation risk (0–100 score) | ~0.4s |
+| 13 | [WordPress Plugin Opportunity & Pain-Point Miner](https://apify.com/stdelprato/wordpress-plugin-opportunity-miner) | Mines WordPress.org plugins with high active installs + low ratings or stale updates for micro-SaaS acquisition/build ideas | ~0.6s |
+| 14 | [Universal E-Commerce Product & Price JSON-LD Extractor](https://apify.com/stdelprato/universal-ecommerce-product-jsonld-extractor) | Extracts normalized title, brand, SKU, price, currency & stock from any store via Schema.org JSON-LD, OpenGraph & Shopify JSON | ~1.2s |
+| 15 | [Global Company KYB & Legal Entity Enricher (GLEIF + SEC)](https://apify.com/stdelprato/global-company-kyb-lei-sec-enricher) | Verifies legal entities globally via official GLEIF LEI & SEC EDGAR (`10-K`/`10-Q`/`8-K` filings, CIK, jurisdiction, HQ address) | ~0.9s |
+
+## REST API (RapidAPI Hub)
+
+Prefer a direct REST API with OpenAPI docs? Use our hosted API on RapidAPI:
+- https://rapidapi.com/stdelprato/api/b2b-domain-intelligence-geo-deliverability
 
 ---
 

@@ -1,17 +1,19 @@
-# Apify B2B Intelligence, KYB, E-Commerce & Monitoring MCP Server Suite
+# Apify B2B Intelligence, KYB, Domain Security & E-Commerce MCP Server Suite
 
-A curated suite of **15 ultra-fast (<2s), HTTP-first Model Context Protocol (MCP) tools** hosted on Apify (`LIMITED_PERMISSIONS`, Pay-Per-Event, compatible with **Claude Desktop, Cursor, Windsurf, ChatGPT, n8n AI Agents**, and autonomous `x402` / Skyfire payments).
+[![stdelprato/apify-mcp-b2b-suite MCP server](https://glama.ai/mcp/servers/stdelprato/apify-mcp-b2b-suite/badges/score.svg)](https://glama.ai/mcp/servers/stdelprato/apify-mcp-b2b-suite)
 
-All 15 tools run on pure async HTTP/2 (256 MB RAM, zero headless browsers) with compact JSON output designed to fit cleanly inside LLM context windows — and **$0 charged for unreachable, invalid, or empty targets**.
+A curated suite of **17 ultra-fast (<2s), HTTP-first Model Context Protocol (MCP) tools** hosted on Apify (`LIMITED_PERMISSIONS`, Pay-Per-Event, compatible with **Claude Desktop, Cursor, Windsurf, ChatGPT, n8n AI Agents**, and autonomous `x402` / Skyfire payments) — also runnable locally or via Docker as a lightweight Python stdio MCP server.
+
+All 17 tools run on pure async HTTP/2 (256 MB RAM, zero headless browsers) with compact JSON output designed to fit cleanly inside LLM context windows — and **$0 charged for unreachable, invalid, or empty targets**.
 
 ---
 
-## One-Line MCP Server Connection
+## Option 1: Hosted MCP Server Connection (Zero Install)
 
-Add all 15 tools to your MCP client via Apify's hosted MCP Server:
+Add all 17 tools to your MCP client via Apify's hosted MCP Server:
 
 ```
-https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/ai-search-geo-readiness-auditor,stdelprato/domain-deliverability-security-auditor,stdelprato/shopify-store-apps-theme-analyzer,stdelprato/ats-hiring-intent-jobs-scraper,stdelprato/ecommerce-price-delta-monitor,stdelprato/vtex-tiendanube-product-scraper,stdelprato/rss-changelog-delta-monitor,stdelprato/saas-status-outage-monitor,stdelprato/app-review-pain-point-miner,stdelprato/latam-fx-parallel-rates-api,stdelprato/oss-package-cve-risk-auditor,stdelprato/wordpress-plugin-opportunity-miner,stdelprato/universal-ecommerce-product-jsonld-extractor,stdelprato/global-company-kyb-lei-sec-enricher
+https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/ai-search-geo-readiness-auditor,stdelprato/domain-deliverability-security-auditor,stdelprato/shopify-store-apps-theme-analyzer,stdelprato/ats-hiring-intent-jobs-scraper,stdelprato/ecommerce-price-delta-monitor,stdelprato/vtex-tiendanube-product-scraper,stdelprato/rss-changelog-delta-monitor,stdelprato/saas-status-outage-monitor,stdelprato/app-review-pain-point-miner,stdelprato/latam-fx-parallel-rates-api,stdelprato/oss-package-cve-risk-auditor,stdelprato/wordpress-plugin-opportunity-miner,stdelprato/universal-ecommerce-product-jsonld-extractor,stdelprato/global-company-kyb-lei-sec-enricher,stdelprato/rdap-domain-whois-expiry-monitor,stdelprato/ssl-certificate-ct-subdomain-monitor
 ```
 
 ### Claude Desktop / Cursor (`mcp.json`)
@@ -20,7 +22,7 @@ https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/
 {
   "mcpServers": {
     "stdelprato-b2b-intel": {
-      "url": "https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/ai-search-geo-readiness-auditor,stdelprato/domain-deliverability-security-auditor,stdelprato/shopify-store-apps-theme-analyzer,stdelprato/ats-hiring-intent-jobs-scraper,stdelprato/ecommerce-price-delta-monitor,stdelprato/vtex-tiendanube-product-scraper,stdelprato/rss-changelog-delta-monitor,stdelprato/saas-status-outage-monitor,stdelprato/app-review-pain-point-miner,stdelprato/latam-fx-parallel-rates-api,stdelprato/oss-package-cve-risk-auditor,stdelprato/wordpress-plugin-opportunity-miner,stdelprato/universal-ecommerce-product-jsonld-extractor,stdelprato/global-company-kyb-lei-sec-enricher",
+      "url": "https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/ai-search-geo-readiness-auditor,stdelprato/domain-deliverability-security-auditor,stdelprato/shopify-store-apps-theme-analyzer,stdelprato/ats-hiring-intent-jobs-scraper,stdelprato/ecommerce-price-delta-monitor,stdelprato/vtex-tiendanube-product-scraper,stdelprato/rss-changelog-delta-monitor,stdelprato/saas-status-outage-monitor,stdelprato/app-review-pain-point-miner,stdelprato/latam-fx-parallel-rates-api,stdelprato/oss-package-cve-risk-auditor,stdelprato/wordpress-plugin-opportunity-miner,stdelprato/universal-ecommerce-product-jsonld-extractor,stdelprato/global-company-kyb-lei-sec-enricher,stdelprato/rdap-domain-whois-expiry-monitor,stdelprato/ssl-certificate-ct-subdomain-monitor",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
       }
@@ -29,9 +31,23 @@ https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/
 }
 ```
 
+## Option 2: Docker / Stdio MCP Server (`server.py`)
+
+```bash
+docker build -t apify-mcp-b2b-suite .
+docker run -i --rm -e APIFY_TOKEN=YOUR_APIFY_API_TOKEN apify-mcp-b2b-suite
+```
+
+Or directly with Python:
+
+```bash
+pip install -r requirements.txt
+APIFY_TOKEN=YOUR_APIFY_API_TOKEN python server.py
+```
+
 ---
 
-## Included MCP Tools (15)
+## Included MCP Tools (17)
 
 | # | Tool | What It Does | Typical Latency |
 |---|---|---|---|
@@ -50,11 +66,14 @@ https://mcp.apify.com/?actors=stdelprato/b2b-website-signal-enricher,stdelprato/
 | 13 | [WordPress Plugin Opportunity & Pain-Point Miner](https://apify.com/stdelprato/wordpress-plugin-opportunity-miner) | Mines WordPress.org plugins with high active installs + low ratings or stale updates for micro-SaaS acquisition/build ideas | ~0.6s |
 | 14 | [Universal E-Commerce Product & Price JSON-LD Extractor](https://apify.com/stdelprato/universal-ecommerce-product-jsonld-extractor) | Extracts normalized title, brand, SKU, price, currency & stock from any store via Schema.org JSON-LD, OpenGraph & Shopify JSON | ~1.2s |
 | 15 | [Global Company KYB & Legal Entity Enricher (GLEIF + SEC)](https://apify.com/stdelprato/global-company-kyb-lei-sec-enricher) | Verifies legal entities globally via official GLEIF LEI & SEC EDGAR (`10-K`/`10-Q`/`8-K` filings, CIK, jurisdiction, HQ address) | ~0.9s |
+| 16 | [RDAP Domain WHOIS, Registrar & Expiry Monitor](https://apify.com/stdelprato/rdap-domain-whois-expiry-monitor) | Official RDAP (RFC 7483) WHOIS lookup: registrar, IANA ID, expiration date, `daysUntilExpiry`, DNSSEC & transfer lock | ~0.6s |
+| 17 | [SSL/TLS Certificate, Headers & CT Subdomain Monitor](https://apify.com/stdelprato/ssl-certificate-ct-subdomain-monitor) | Live TLS cert expiry, SANs, HTTP security header grader (0–100) & `crt.sh` Certificate Transparency subdomain discovery | ~1.2s |
 
 ## REST API (RapidAPI Hub)
 
-Prefer a direct REST API with OpenAPI docs? Use our hosted API on RapidAPI:
+Prefer a direct REST API with OpenAPI docs? Use our hosted APIs on RapidAPI:
 - https://rapidapi.com/stdelprato/api/b2b-domain-intelligence-geo-deliverability
+- https://rapidapi.com/stdelprato/api/global-kyb-e-commerce-json-ld-latam-fx-api
 
 ---
 

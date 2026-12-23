@@ -2,6 +2,8 @@
 
 [![stdelprato/apify-mcp-b2b-suite MCP server](https://glama.ai/mcp/servers/stdelprato/apify-mcp-b2b-suite/badges/score.svg)](https://glama.ai/mcp/servers/stdelprato/apify-mcp-b2b-suite)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-stdelprato-apify-mcp-b2b-suite-df336d8e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-stdelprato-apify-mcp-b2b-suite-df336d8e)
+
 A curated suite of **17 ultra-fast (<2s), HTTP-first Model Context Protocol (MCP) tools** hosted on Apify (`LIMITED_PERMISSIONS`, Pay-Per-Event, compatible with **Claude Desktop, Cursor, Windsurf, ChatGPT, n8n AI Agents**, and autonomous `x402` / Skyfire payments) — also runnable locally or via Docker as a lightweight Python stdio MCP server.
 
 All 17 tools run on pure async HTTP/2 (256 MB RAM, zero headless browsers) with compact JSON output designed to fit cleanly inside LLM context windows — and **$0 charged for unreachable, invalid, or empty targets**.
